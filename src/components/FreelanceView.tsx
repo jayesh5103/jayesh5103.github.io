@@ -1,6 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FAQ_ITEMS, FREELANCE_DECK, PROFILE } from '../data/portfolioData';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { FAQ_ITEMS, FREELANCE_DECK, PROFILE, type FreelanceDemoId } from '../data/portfolioData';
+import { Web3dSeoSecurityDemo } from './freelanceDemos/Web3dSeoSecurityDemo';
+import { AppSoftwareDemo } from './freelanceDemos/AppSoftwareDemo';
+import { IndustryAutomationDemo } from './freelanceDemos/IndustryAutomationDemo';
+import { ComputerVisionDemo } from './freelanceDemos/ComputerVisionDemo';
+import { AiMlAgentDemo } from './freelanceDemos/AiMlAgentDemo';
+import { RagKnowledgeDemo } from './freelanceDemos/RagKnowledgeDemo';
+import { ArrowDown, ArrowLeft, ChevronDown } from 'lucide-react';
 
 interface FreelanceViewProps {
   theme: 'light' | 'dark';
@@ -9,10 +15,12 @@ interface FreelanceViewProps {
 
 export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [dragTilt, setDragTilt] = useState(0); // 0 to -90deg during vertical drag
+  const [dragTilt, setDragTilt] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const dragStartY = useRef<number | null>(null);
   const movedRef = useRef(false);
+
+  const activeCard = FREELANCE_DECK[activeIndex] ?? FREELANCE_DECK[0];
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -39,7 +47,6 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
     if (dragStartY.current === null) return;
     const dy = e.clientY - dragStartY.current;
     if (Math.abs(dy) > 4) movedRef.current = true;
-    // Dragging downward hinges the front card down from 0deg toward -90deg
     const tilt = Math.max(-90, Math.min(0, -dy * 0.45));
     setDragTilt(tilt);
   };
@@ -64,10 +71,27 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
     }
   };
 
+  const renderActiveDemo = (id: FreelanceDemoId) => {
+    switch (id) {
+      case 'web-3d-seo':
+        return <Web3dSeoSecurityDemo theme={theme} />;
+      case 'app-software':
+        return <AppSoftwareDemo />;
+      case 'industry-automation':
+        return <IndustryAutomationDemo />;
+      case 'computer-vision':
+        return <ComputerVisionDemo />;
+      case 'ai-ml-agents':
+        return <AiMlAgentDemo />;
+      case 'rag-systems':
+        return <RagKnowledgeDemo />;
+    }
+  };
+
   return (
     <div style={{ minHeight: '100vh', paddingTop: '6rem', paddingBottom: '5rem' }}>
       <div className="section-wrap" style={{ paddingTop: '1.5rem' }}>
-        {/* Back link & Header */}
+        {/* Back link & Counter */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
           <button type="button" onClick={onBack} className="btn-outline">
             <ArrowLeft size={14} /> Back to Portfolio
@@ -77,20 +101,20 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
           </span>
         </div>
 
-        <div style={{ marginBottom: '2.5rem' }}>
+        <div style={{ marginBottom: '2rem' }}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
             THE DEMO COLLECTION
           </span>
           <h1 style={{ margin: '0.4rem 0 0.65rem', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)' }}>
-            Freelance Engineering &amp; Web Builds.
+            Interactive Freelance Demos.
           </h1>
-          <p style={{ margin: 0, color: 'var(--text-muted)', maxWidth: '620px', fontSize: '1rem', lineHeight: 1.6 }}>
-            Click or drag down to flip each card forward in the stack · Use arrow keys or click tabs below.
+          <p style={{ margin: 0, color: 'var(--text-muted)', maxWidth: '660px', fontSize: '1rem', lineHeight: 1.6 }}>
+            Click or drag down on the 3D card stack—or pick any pillar below—to test live demos across 3D Web, SEO/AEO/GEO/WCAG, Security, Apps, Industry Automations, Computer Vision, AI/ML, and RAG.
           </p>
         </div>
 
         {/* Category Selector Pills */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.75rem' }}>
           {FREELANCE_DECK.map((card, idx) => (
             <button
               key={card.id}
@@ -104,7 +128,7 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
           ))}
         </div>
 
-        {/* Rolodex 3D Perspective Hinge-Down Deck (matching /freelance .td-root / .td-scene) */}
+        {/* Rolodex 3D Perspective Hinge-Down Deck */}
         <div
           role="region"
           aria-label="Freelance Service Card Deck"
@@ -116,10 +140,10 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
           onPointerCancel={handlePointerUp}
           style={{
             position: 'relative',
-            width: 'min(680px, 100%)',
-            height: '440px',
-            margin: '0 auto 2rem',
-            paddingTop: '110px',
+            width: 'min(700px, 100%)',
+            height: '460px',
+            margin: '0 auto 1.25rem',
+            paddingTop: '125px',
             perspective: '1764px',
             perspectiveOrigin: '50% -260px',
             cursor: 'grab',
@@ -133,8 +157,7 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
             const isFront = rel === 0;
             const depth = Math.max(0, rel);
 
-            // Rolodex motion: past cards rest hinged flat at -90deg; front card rotates 0 -> dragTilt; future cards stack along -Z
-            let transformStr = `translate3d(0px, 0px, ${-depth * 70}px) rotateX(0deg)`;
+            let transformStr = `translate3d(0px, 0px, ${-depth * 60}px) rotateX(0deg)`;
             let opacity = 1;
             if (isPast) {
               transformStr = `translate3d(0px, ${rel * 0.8}px, 0px) rotateX(-90deg)`;
@@ -150,10 +173,10 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
                   position: 'absolute',
                   left: 0,
                   right: 0,
-                  top: '110px',
-                  height: '310px',
+                  top: '125px',
+                  height: '315px',
                   borderRadius: '1.1rem',
-                  padding: '1.8rem',
+                  padding: '1.75rem',
                   background: theme === 'dark' ? card.bgDark : card.bgLight,
                   border: '1px solid var(--border-strong)',
                   boxShadow: isFront ? '0 26px 55px rgba(0,0,0,0.16)' : '0 10px 24px rgba(0,0,0,0.08)',
@@ -171,35 +194,91 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.8rem' }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                       {card.category}
                     </span>
                     <span className="tag-rect" style={{ fontSize: '0.72rem' }}>
                       {card.timeline}
                     </span>
                   </div>
-                  <h2 style={{ margin: '0 0 0.5rem', fontSize: 'clamp(1.35rem, 2.6vw, 1.85rem)' }}>{card.title}</h2>
-                  <p style={{ margin: 0, fontSize: '0.94rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
+                  <h2 style={{ margin: '0 0 0.45rem', fontSize: 'clamp(1.3rem, 2.5vw, 1.8rem)' }}>{card.title}</h2>
+                  <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
                     {card.tagline}
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                  {card.deliverables.map((item) => (
-                    <span key={item} className="tag-rect" style={{ fontSize: '0.76rem' }}>
-                      ✓ {item}
-                    </span>
-                  ))}
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    {card.deliverables.map((item) => (
+                      <span key={item} className="tag-rect" style={{ fontSize: '0.74rem' }}>
+                        ✓ {item}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href="#live-demo-stage"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => e.stopPropagation()}
+                    className="btn-ink"
+                    style={{ padding: '0.42rem 0.8rem', fontSize: '0.75rem' }}
+                  >
+                    Live Demo <ArrowDown size={12} />
+                  </a>
                 </div>
               </div>
             );
           })}
         </div>
 
-        <p style={{ textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--text-muted)', marginBottom: '4rem' }}>
+        <p style={{ textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--text-muted)', marginBottom: '2.5rem' }}>
           Click or drag to flip · Esc to return
         </p>
+
+        {/* Live Interactive Client Demo Workbench synced to Active Card */}
+        <section
+          id="live-demo-stage"
+          aria-label="Live Interactive Client Demo"
+          className="editorial-surface"
+          style={{
+            borderRadius: '1.25rem',
+            padding: 'clamp(1.2rem, 3vw, 1.85rem)',
+            border: '1px solid var(--border-strong)',
+            marginBottom: '4rem',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+              paddingBottom: '1rem',
+              marginBottom: '1.25rem',
+              borderBottom: '1px solid var(--border-subtle)',
+            }}
+          >
+            <div>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--accent-tech)' }}>
+                INTERACTIVE CLIENT DEMO · {activeCard.category}
+              </span>
+              <h2 style={{ margin: '0.2rem 0 0', fontSize: 'clamp(1.3rem, 2.5vw, 1.75rem)' }}>
+                {activeCard.title}
+              </h2>
+            </div>
+
+            <a
+              href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(`Freelance Demo Inquiry: ${activeCard.title}`)}`}
+              className="btn-ink"
+              style={{ padding: '0.52rem 1rem', fontSize: '0.8rem' }}
+            >
+              Request This Build ↗
+            </a>
+          </div>
+
+          {renderActiveDemo(activeCard.id)}
+        </section>
 
         {/* Freelance FAQ Accordion */}
         <section aria-label="Freelance Questions" style={{ maxWidth: '820px', margin: '0 auto 3rem' }}>

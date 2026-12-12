@@ -14,9 +14,21 @@ type ActiveRoute = 'home' | 'freelance' | 'world';
 
 export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [route, setRoute] = useState<ActiveRoute>('home');
+  const [route, setRoute] = useState<ActiveRoute>(() => {
+    if (typeof window === 'undefined') return 'home';
+    if (window.location.hash === '#/freelance' || window.location.hash === '#freelance') return 'freelance';
+    if (window.location.hash === '#/world' || window.location.hash === '#world') return 'world';
+    return 'home';
+  });
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollAngle, setScrollAngle] = useState(0);
+
+  const navigateRoute = (next: ActiveRoute) => {
+    setRoute(next);
+    if (next === 'freelance') window.history.replaceState(null, '', '#/freelance');
+    else if (next === 'world') window.history.replaceState(null, '', '#/world');
+    else if (window.location.hash.startsWith('#/')) window.history.replaceState(null, '', '#about');
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -31,7 +43,7 @@ export function App() {
   }, []);
 
   if (route === 'world') {
-    return <WorldOfJayesh3D theme={theme} onExit={() => setRoute('home')} />;
+    return <WorldOfJayesh3D theme={theme} onExit={() => navigateRoute('home')} />;
   }
 
   return (
@@ -62,7 +74,7 @@ export function App() {
         >
           <a
             href="#about"
-            onClick={() => setRoute('home')}
+            onClick={() => navigateRoute('home')}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -181,7 +193,7 @@ export function App() {
                   key={href}
                   href={href}
                   onClick={() => {
-                    setRoute('home');
+                    navigateRoute('home');
                     setMenuOpen(false);
                   }}
                   style={{
@@ -211,7 +223,7 @@ export function App() {
               <a
                 href="#skills"
                 onClick={() => {
-                  setRoute('home');
+                  navigateRoute('home');
                   setMenuOpen(false);
                 }}
                 className="tag-rect"
@@ -222,7 +234,7 @@ export function App() {
               <a
                 href="#experience"
                 onClick={() => {
-                  setRoute('home');
+                  navigateRoute('home');
                   setMenuOpen(false);
                 }}
                 className="tag-rect"
@@ -233,7 +245,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => {
-                  setRoute('freelance');
+                  navigateRoute('freelance');
                   setMenuOpen(false);
                 }}
                 className="tag-rect"
@@ -244,7 +256,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => {
-                  setRoute('world');
+                  navigateRoute('world');
                   setMenuOpen(false);
                 }}
                 className="tag-rect"
@@ -272,11 +284,11 @@ export function App() {
       )}
 
       {route === 'freelance' ? (
-        <FreelanceView theme={theme} onBack={() => setRoute('home')} />
+        <FreelanceView theme={theme} onBack={() => navigateRoute('home')} />
       ) : (
         <main>
           {/* 1 & 2. Hero -> Biography Scroll-Flipped Portrait */}
-          <HeroToBioSection theme={theme} onOpenWorld={() => setRoute('world')} />
+          <HeroToBioSection theme={theme} onOpenWorld={() => navigateRoute('world')} />
 
           {/* 3. Staggered 3-Column Tech Stack (#skills) */}
           <section
@@ -388,7 +400,7 @@ export function App() {
                   <a
                     key={href}
                     href={href}
-                    onClick={() => setRoute('home')}
+                    onClick={() => navigateRoute('home')}
                     style={{ color: '#f7f4ed', textDecoration: 'none' }}
                   >
                     {label}
@@ -396,7 +408,7 @@ export function App() {
                 ))}
                 <button
                   type="button"
-                  onClick={() => setRoute('freelance')}
+                  onClick={() => navigateRoute('freelance')}
                   style={{
                     background: 'transparent',
                     border: 'none',
@@ -410,7 +422,7 @@ export function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setRoute('world')}
+                  onClick={() => navigateRoute('world')}
                   style={{
                     background: 'transparent',
                     border: 'none',
@@ -448,7 +460,7 @@ export function App() {
               </span>
               <a
                 href="#about"
-                onClick={() => setRoute('home')}
+                onClick={() => navigateRoute('home')}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

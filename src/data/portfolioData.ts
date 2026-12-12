@@ -31,8 +31,16 @@ export interface JourneyChapter {
   color: string;
 }
 
+export type FreelanceDemoId =
+  | 'web-3d-seo'
+  | 'app-software'
+  | 'industry-automation'
+  | 'computer-vision'
+  | 'ai-ml-agents'
+  | 'rag-systems';
+
 export interface FlipDeckCard {
-  id: string;
+  id: FreelanceDemoId;
   category: string;
   title: string;
   tagline: string;
@@ -331,7 +339,7 @@ export const JOURNEY_CHAPTERS: JourneyChapter[] = [
   {
     id: 'freelance-hub',
     step: 6,
-    title: 'Freelance & Interactive Arcade',
+    title: 'Freelance & Client Solutions',
     place: 'Worldwide Remote',
     era: 'Available for Projects',
     summary: 'Helping startups and founders ship AI agents, 3D web experiences, mobile apps, and GEO-ready sites.',
@@ -343,44 +351,64 @@ export const JOURNEY_CHAPTERS: JourneyChapter[] = [
 
 export const FREELANCE_DECK: FlipDeckCard[] = [
   {
-    id: 'ai-agents',
-    category: '01 / AI & Automation',
-    title: 'Custom AI Agents & RAG Systems',
-    tagline: 'From natural-language prompts to verified workflows & .docx/API outputs.',
-    deliverables: ['FastAPI + Python tool-calling agents', 'Qdrant / TF-IDF RAG pipelines', 'Groq, Gemini & OpenAI orchestration'],
+    id: 'web-3d-seo',
+    category: '01 / 3D Web · SEO / AEO / GEO · WCAG · Security',
+    title: '3D Web, Search & Security Engineering',
+    tagline: 'Interactive Three.js experiences engineered for Google, AI engines, WCAG AA, and hardened headers.',
+    deliverables: ['Three.js / WebGL 3D scenes', 'SEO, AEO & GEO structured schema', 'WCAG AA + CSP/HSTS security'],
     timeline: '1–3 weeks',
     bgLight: '#e3eff2',
     bgDark: '#17252a',
   },
   {
-    id: 'fullstack-3d',
-    category: '02 / Web & 3D Experience',
-    title: 'Interactive 3D & Full-Stack SaaS',
-    tagline: 'Memorable React + TypeScript + Three.js products built to convert.',
-    deliverables: ['Interactive 3D web worlds & motion', 'React, Vite, Node.js, MongoDB, Redis', 'Docker & GitHub Actions CI/CD'],
+    id: 'app-software',
+    category: '02 / Application & Software Dev',
+    title: 'Full-Stack Web, Mobile & API Systems',
+    tagline: 'Production React, TypeScript, FastAPI, Node.js, React Native (Expo) & Android Capacitor builds.',
+    deliverables: ['Web SaaS & REST/WebSocket APIs', 'Expo Mobile & Capacitor Android', 'Automated pytest & CI/CD pipelines'],
     timeline: '2–5 weeks',
     bgLight: '#ece7f4',
     bgDark: '#201c2d',
   },
   {
-    id: 'vision-agritech',
-    category: '03 / Vision & Agritech',
-    title: 'Computer Vision & Smart Farming',
-    tagline: 'OCR verification models & sensor-driven precision agriculture tools.',
-    deliverables: ['Plate & legal document OCR pipelines', 'Soil & irrigation telemetry dashboards', 'Android Capacitor & Expo mobile apps'],
+    id: 'industry-automation',
+    category: '03 / Industry Automations',
+    title: 'Workflow, ERP & Browser Automations',
+    tagline: 'Eliminate repetitive manual ops with scheduled pipelines, SAP data checks, and webhook bots.',
+    deliverables: ['Playwright & API orchestration', 'ERP / SAP import comparison checks', 'Automated reporting & alerts'],
+    timeline: '1–3 weeks',
+    bgLight: '#f3ebd8',
+    bgDark: '#282217',
+  },
+  {
+    id: 'computer-vision',
+    category: '04 / Computer Vision & OCR',
+    title: 'Vision Detection & Document Verification',
+    tagline: 'Custom OCR & visual inspection models for license plates, legal permits, and field verification.',
+    deliverables: ['Plate & object bounding-box detection', 'Multi-page document OCR & validation', 'Real-time mobile & edge inference'],
     timeline: '2–4 weeks',
     bgLight: '#e1efe5',
     bgDark: '#16261d',
   },
   {
-    id: 'seo-aeo-geo',
-    category: '04 / Search & AI Discovery',
-    title: 'SEO, AEO, GEO & WCAG Audits',
-    tagline: 'Rank on Google AND get cited by ChatGPT, Gemini & Perplexity.',
-    deliverables: ['JSON-LD @graph & FAQPage schema', 'AI search & answer engine optimization', 'WCAG AA accessibility & speed fixes'],
-    timeline: '3–7 days',
-    bgLight: '#f3ebd8',
-    bgDark: '#282217',
+    id: 'ai-ml-agents',
+    category: '05 / AI / ML & Agents',
+    title: 'Autonomous AI Agents & ML Models',
+    tagline: 'Self-reflecting LLM tool-calling agents and domain ML decision systems (including Agritech).',
+    deliverables: ['Plan -> Execute -> Reflect agents', 'FastAPI + Pydantic tool orchestration', 'Predictive ML & telemetry models'],
+    timeline: '1–4 weeks',
+    bgLight: '#e7edf6',
+    bgDark: '#192130',
+  },
+  {
+    id: 'rag-systems',
+    category: '06 / RAG & Knowledge Copilots',
+    title: 'Hybrid RAG & Enterprise Search',
+    tagline: 'Grounded AI answers over your PDFs, CSVs, and internal docs with zero-hallucination citations.',
+    deliverables: ['Vector + TF-IDF hybrid retrieval', 'Structured SQL/Pandas + PDF routing', 'Source-cited Q&A & audit logs'],
+    timeline: '1–3 weeks',
+    bgLight: '#f1e5ea',
+    bgDark: '#291c22',
   },
 ];
 
