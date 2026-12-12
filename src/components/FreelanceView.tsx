@@ -40,7 +40,6 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartY.current = e.clientY;
     movedRef.current = false;
-    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -58,16 +57,6 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
     setDragTilt(0);
     if (shouldAdvance) {
       setActiveIndex((i) => (i + 1) % FREELANCE_DECK.length);
-    }
-  };
-
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(e.deltaY) < 18) return;
-    e.preventDefault();
-    if (e.deltaY > 0) {
-      setActiveIndex((i) => (i + 1) % FREELANCE_DECK.length);
-    } else {
-      setActiveIndex((i) => (i - 1 + FREELANCE_DECK.length) % FREELANCE_DECK.length);
     }
   };
 
@@ -128,12 +117,11 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
           ))}
         </div>
 
-        {/* Rolodex 3D Perspective Hinge-Down Deck */}
+        {/* Rolodex 3D Perspective Hinge-Down Deck (scroll-friendly: never traps page wheel/touch scroll) */}
         <div
           role="region"
           aria-label="Freelance Service Card Deck"
           tabIndex={0}
-          onWheel={handleWheel}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -146,9 +134,9 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
             paddingTop: '125px',
             perspective: '1764px',
             perspectiveOrigin: '50% -260px',
-            cursor: 'grab',
+            cursor: 'pointer',
             userSelect: 'none',
-            touchAction: 'none',
+            touchAction: 'pan-y',
           }}
         >
           {FREELANCE_DECK.map((card, idx) => {
@@ -216,15 +204,18 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
                       </span>
                     ))}
                   </div>
-                  <a
-                    href="#live-demo-stage"
+                  <button
+                    type="button"
                     onPointerDown={(e) => e.stopPropagation()}
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      document.getElementById('live-demo-stage')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
                     className="btn-ink"
                     style={{ padding: '0.42rem 0.8rem', fontSize: '0.75rem' }}
                   >
                     Live Demo <ArrowDown size={12} />
-                  </a>
+                  </button>
                 </div>
               </div>
             );

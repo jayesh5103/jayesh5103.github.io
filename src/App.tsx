@@ -31,6 +31,16 @@ export function App() {
   };
 
   useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash === '#/freelance' || window.location.hash === '#freelance') setRoute('freelance');
+      else if (window.location.hash === '#/world' || window.location.hash === '#world') setRoute('world');
+      else setRoute('home');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
