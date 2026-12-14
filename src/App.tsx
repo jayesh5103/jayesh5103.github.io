@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { HeroToBioSection } from './components/HeroToBioSection';
 import { ProjectFolders } from './components/ProjectFolders';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
@@ -23,12 +23,14 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollAngle, setScrollAngle] = useState(0);
 
-  const navigateRoute = (next: ActiveRoute) => {
+  const navigateRoute = useCallback((next: ActiveRoute) => {
     setRoute(next);
     if (next === 'freelance') window.history.replaceState(null, '', '#/freelance');
     else if (next === 'world') window.history.replaceState(null, '', '#/world');
     else if (window.location.hash.startsWith('#/')) window.history.replaceState(null, '', '#about');
-  };
+  }, []);
+
+  const handleBackHome = useCallback(() => navigateRoute('home'), [navigateRoute]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -294,7 +296,7 @@ export function App() {
       )}
 
       {route === 'freelance' ? (
-        <FreelanceView theme={theme} onBack={() => navigateRoute('home')} />
+        <FreelanceView theme={theme} onBack={handleBackHome} />
       ) : (
         <main>
           {/* 1 & 2. Hero -> Biography Scroll-Flipped Portrait */}

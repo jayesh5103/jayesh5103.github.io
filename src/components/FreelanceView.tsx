@@ -22,10 +22,16 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
 
   const activeCard = FREELANCE_DECK[activeIndex] ?? FREELANCE_DECK[0];
 
+  const onBackRef = useRef(onBack);
+  onBackRef.current = onBack;
+
   useEffect(() => {
     window.scrollTo({ top: 0 });
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onBack();
+      if (e.key === 'Escape') onBackRef.current();
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         setActiveIndex((i) => (i + 1) % FREELANCE_DECK.length);
       }
@@ -35,7 +41,7 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onBack]);
+  }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartY.current = e.clientY;
@@ -209,7 +215,11 @@ export const FreelanceView: React.FC<FreelanceViewProps> = ({ theme, onBack }) =
                     onPointerDown={(e) => e.stopPropagation()}
                     onClick={(e) => {
                       e.stopPropagation();
-                      document.getElementById('live-demo-stage')?.scrollIntoView({ behavior: 'smooth' });
+                      const el = document.getElementById('live-demo-stage');
+                      if (el) {
+                        const targetTop = el.getBoundingClientRect().top + window.scrollY - 84;
+                        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+                      }
                     }}
                     className="btn-ink"
                     style={{ padding: '0.42rem 0.8rem', fontSize: '0.75rem' }}
