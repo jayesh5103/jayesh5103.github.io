@@ -135,34 +135,34 @@ export const SKILL_COLUMNS = [
 
 export const FOLDER_PROJECTS: FolderProject[] = [
   {
-    id: 'rankengine-ai',
-    title: 'RankEngine AI',
-    subtitle: 'Autonomous SEO, AEO & GEO SaaS Monorepo',
-    badge: '01 · AI SaaS',
+    id: 'echo-seo',
+    title: 'EchoSEO',
+    subtitle: 'Unified SEO, AEO, GEO & WCAG 2.2 Intelligence Platform',
+    badge: '01 · Flagship SaaS',
     tint: '#d9ecec',
-    role: 'Full-Stack & AI Architect',
-    stack: ['TypeScript', 'React', 'Vite', 'Node.js', 'Python', 'FastAPI', 'MongoDB', 'Redis', 'Docker'],
+    role: 'Full-Stack & AI Systems Architect',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Playwright', 'Celery', 'Next.js 15', 'TypeScript', 'Recharts'],
     summary:
-      'Enterprise-grade, AI-native platform automating technical SEO crawls, site migration safety checks, and Google AI Overviews (GEO) optimization.',
+      'Full-stack web audit & growth platform unifying technical SEO, Answer Engine Optimization, Generative Engine Optimization, and WCAG 2.2 accessibility with GSC/GA4/CrUX integrations.',
     challenge:
-      'Modern sites lose traffic during migrations and fail to appear in generative AI answers due to fragmented schema, weak entity signals, and slow audits.',
+      'Teams juggle fragmented SEO crawlers, accessibility checkers, and AI-readiness tools without plain-English prioritization or drift tracking.',
     approach: [
-      'Architected npm workspace monorepo separating API (Express/TS), Web (React/Vite), and Python FastAPI worker queues.',
-      'Automated technical crawl diagnostics, redirect validation, and structured data scoring.',
-      'Containerized services with Docker Compose, Redis job queues, and GitHub Actions CI.',
+      'Engineered an async FastAPI backend with SSRF-guarded BFS crawling, Playwright rendering, and 4-pillar scoring.',
+      'Integrated encrypted Google Search Console, GA4, PSI v5 & CrUX telemetry alongside 17-rule drift detection.',
+      'Built a Next.js 15 dashboard with Recharts KPIs, PDF executive reports, Fix Kits, and white-label client portals.',
     ],
-    impact: 'End-to-end automated technical SEO, AEO, and GEO auditing pipeline.',
-    githubUrl: 'https://github.com/jayesh5103/RankEngine-AI',
+    impact: 'End-to-end 4-pillar audit, reporting, and monitoring platform with automated test & accessibility gates.',
+    githubUrl: 'https://github.com/jayesh5103/echo-seo',
     architectureModes: [
       {
-        label: 'Technical Crawl Path',
-        route: 'apps/web → apps/api (Express) → Redis Queue → apps/worker (FastAPI)',
-        detail: 'Streams page status, canonicals, schema graphs, and Core Web Vitals signals.',
+        label: '4-Pillar Audit Pipeline',
+        route: 'Next.js 15 → FastAPI SSE → SSRF-Guarded BFS + Playwright → Scorer & Fix Kit',
+        detail: 'Streams live audit stages across SEO, AEO, GEO/WebMCP, and WCAG 2.2 POUR rules.',
       },
       {
-        label: 'GEO / AI Overview Path',
-        route: 'Worker Crawler → LLM Synthesis → Answer-First + JSON-LD Recommendations',
-        detail: 'Evaluates entity clarity and citation readiness for ChatGPT, Perplexity & Gemini.',
+        label: 'Telemetry & Drift Path',
+        route: 'AES-256-GCM Vault → GSC / GA4 / PSI v5 → 17-Rule Diff Engine → Executive PDF',
+        detail: 'Correlates search clicks, Core Web Vitals, and AI-assistant traffic into client-ready reports.',
       },
     ],
   },
@@ -220,24 +220,36 @@ export const FOLDER_PROJECTS: FolderProject[] = [
     githubUrl: 'https://github.com/jayesh5103/docgen-agent',
   },
   {
-    id: 'farmiq-vision',
-    title: 'FarmIQ & Vision AI',
-    subtitle: 'Smart Agriculture & Document Verification',
-    badge: '04 · Farming × CV',
+    id: 'rankengine-ai',
+    title: 'RankEngine AI',
+    subtitle: 'Autonomous SEO, AEO & GEO SaaS Monorepo',
+    badge: '04 · Distributed SaaS',
     tint: '#d9eadf',
-    role: 'Agritech & Computer Vision Builder',
-    stack: ['Python', 'Computer Vision', 'OCR', 'React', 'Capacitor Android', 'IoT Telemetry'],
+    role: 'Full-Stack & AI Architect',
+    stack: ['TypeScript', 'React', 'Vite', 'Node.js', 'Python', 'FastAPI', 'MongoDB', 'Redis', 'Docker'],
     summary:
-      'Combines my passion for farming with practical AI: precision irrigation & soil monitoring (FarmIQ / EcoTrack) plus OCR verification for vehicle plates & timber compliance docs.',
+      'AI-native monorepo platform automating technical SEO crawls, site migration safety checks, and Google AI Overviews (GEO) optimization.',
     challenge:
-      'Field operations—from monitoring crop moisture to verifying transport plates and legal timber permits—suffer from manual guesswork and paperwork delays.',
+      'Modern sites lose traffic during migrations and fail to appear in generative AI answers due to fragmented schema and slow audits.',
     approach: [
-      'Modeled crop evapotranspiration and soil moisture thresholds for automated drip irrigation alerts.',
-      'Trained computer vision & OCR pipelines to detect vehicle number plates and validate multi-page legal documents.',
-      'Built mobile-first Android field experiences (Capacitor / Expo) tested for real-world usability.',
+      'Architected npm workspace monorepo separating API (Express/TS), Web (React/Vite), and Python FastAPI worker queues.',
+      'Automated technical crawl diagnostics, redirect validation, and structured data scoring.',
+      'Containerized services with Docker Compose, Redis job queues, and GitHub Actions CI.',
     ],
-    impact: 'Bridges practical Maharashtra farming intuition with real-time AI & mobile software.',
-    githubUrl: 'https://github.com/jayesh5103/EcoTrack',
+    impact: 'Multi-service monorepo combining TypeScript Express, React, and Python FastAPI workers.',
+    githubUrl: 'https://github.com/jayesh5103/RankEngine-AI',
+    architectureModes: [
+      {
+        label: 'Technical Crawl Path',
+        route: 'apps/web → apps/api (Express) → Redis Queue → apps/worker (FastAPI)',
+        detail: 'Streams page status, canonicals, schema graphs, and Core Web Vitals signals.',
+      },
+      {
+        label: 'GEO / AI Overview Path',
+        route: 'Worker Crawler → LLM Synthesis → Answer-First + JSON-LD Recommendations',
+        detail: 'Evaluates entity clarity and citation readiness for ChatGPT, Perplexity & Gemini.',
+      },
+    ],
   },
 ];
 

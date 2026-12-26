@@ -1,10 +1,41 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PROFILE } from '../data/portfolioData';
+import { FAQ_ITEMS, FOLDER_PROJECTS, PROFILE, SKILL_COLUMNS, TIMELINE_NODES } from '../data/portfolioData';
 import { ArrowUp, MessageSquare, X } from 'lucide-react';
 
 interface ChatMsg {
   sender: 'ai' | 'user';
   text: string;
+}
+
+function answerFromPortfolio(query: string): string {
+  const q = query.toLowerCase();
+  if (/project|echo|rankengine|docgen|code\s*review|repo|build|built/.test(q)) {
+    const matched = FOLDER_PROJECTS.find(
+      (p) => q.includes(p.id.replace(/-/g, ' ')) || q.includes(p.title.toLowerCase()) || q.includes(p.id)
+    );
+    if (matched) {
+      return `${matched.title} (${matched.subtitle}): ${matched.summary} Stack: ${matched.stack.join(', ')}. GitHub: ${matched.githubUrl}`;
+    }
+    const list = FOLDER_PROJECTS.map((p) => `• ${p.title} — ${p.subtitle}`).join('\n');
+    return `Jayesh's featured projects include:\n${list}\nAsk about any project by name for architecture details.`;
+  }
+  if (/skill|stack|tech|python|typescript|react|fastapi|ai|rag|cv|vision/.test(q)) {
+    const summary = SKILL_COLUMNS.map((c) => `${c.title}: ${c.items.map((i) => i.label).join(', ')}`).join(' | ');
+    return `Core stack — ${summary}`;
+  }
+  if (/exp|work|job|intern|zuigo|hummingbyte|edu|mca|college|background/.test(q)) {
+    const timeline = TIMELINE_NODES.slice(0, 4)
+      .map((t) => `${t.title} @ ${t.org} (${t.period})`)
+      .join('; ');
+    return `${PROFILE.name} is ${PROFILE.role} and pursuing ${PROFILE.education}. Timeline: ${timeline}.`;
+  }
+  if (/contact|email|hire|reach|linkedin|github|freelance/.test(q)) {
+    return `You can reach ${PROFILE.name} at ${PROFILE.email}, on LinkedIn (${PROFILE.linkedin}), or inspect his code on GitHub (${PROFILE.github}).`;
+  }
+  if (/farm|agri/.test(q)) {
+    return FAQ_ITEMS[2]?.answer ?? `${PROFILE.name} builds precision farming & smart agriculture telemetry tools.`;
+  }
+  return `${PROFILE.name} (${PROFILE.role}, ${PROFILE.education}) builds AI agents, RAG systems, and full-stack web/mobile apps. Featured projects: ${FOLDER_PROJECTS.map((p) => p.title).join(', ')}. Reach him at ${PROFILE.email}.`;
 }
 
 export const AskJayeshAI: React.FC = () => {
@@ -44,7 +75,7 @@ export const AskJayeshAI: React.FC = () => {
         ...prev,
         {
           sender: 'ai',
-          text: `Live AI inference is not connected on this static preview yet (set VITE_CHAT_API_URL to connect your LLM backend). Meanwhile, you can reach Jayesh directly at ${PROFILE.email}.`,
+          text: answerFromPortfolio(trimmed),
         },
       ]);
       return;
