@@ -13,12 +13,11 @@ Jayesh Patil is a Pune-based software and AI engineer available for freelance co
 - **Smart Agriculture & IoT Dashboards**: Real-time crop/soil monitoring interfaces, decision engines, and mobile-first field tools.
 
 ## Selected Projects
+- **EchoSEO** (https://github.com/jayesh5103/echo-seo): Full-stack SEO, AEO, GEO & WCAG 2.2 intelligence platform with FastAPI, Playwright crawler, GSC/GA4/CrUX integrations, and Next.js 15 dashboard.
 - **RankEngine AI** (https://github.com/jayesh5103/RankEngine-AI): AI-native SaaS monorepo for automated technical SEO audits, site migration safety, and Google AI Overviews optimization.
 - **AI Code Reviewer** (https://github.com/jayesh5103/AI-Code-Reviewer): Explanation-first Python & JavaScript code reviewer using Groq Llama 3.3 70B, local TF-IDF RAG, and Pylint/ESLint fallback.
 - **docgen-agent** (https://github.com/jayesh5103/docgen-agent): Autonomous FastAPI LLM agent with hand-written task planning, reflection, and Word (.docx) generation.
 - **YoutubeAutomator** (https://github.com/jayesh5103/YoutubeAutomator): End-to-end Python pipeline automating trend discovery, AI scripting, TTS voiceovers, video rendering, and analytics feedback.
-- **EcoTrack** (https://github.com/jayesh5103/EcoTrack): Mobile-first smart waste collection and vehicle tracking app packaged for Android via Capacitor.
-- **Worldocs** (https://github.com/jayesh5103/Worldocs): Web app for PDF upload and multi-language translation.
 
 ## Background & Education
 - **Current Role**: Associate AI Engineer Intern at ZuiGo Pvt Ltd (https://zuigo.ai/)
